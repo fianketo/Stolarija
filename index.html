@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stolarski kalkulator</title>
+<meta name="description" content="Krojna lista za ploče i raspored rupa za police">
+<meta name="theme-color" content="#2a1c13">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stolar">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a shop tool used at the saw and the drill, installed on a phone
+   IDEA a walnut workbench: dark wood bar on top, birch-ply cards, pieces drawn with real grain direction
+   PICTURE each board drawn to scale with grained pieces; the cabinet with its drilled holes
+   COLOUR walnut bar, warm paper ground, birch pieces, carpenter red accent
+   TYPE Barlow Condensed for titles and figures + Barlow
+   LAYOUT app bar with tabs; inputs left 380px, drawing right; phone: bottom tab bar, drawing first */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe7,#14100d);--ink:light-dark(#241c15,#f1e8dc);--mute:light-dark(#6e6356,#a99c8c);--line:light-dark(#e3d9ca,#342b23);--panel:light-dark(#fffdf9,#1f1914);--field:light-dark(#f8f3ec,#191410);--bar:#2a1c13;--bar2:#3b281b;--barink:#f6ecdf;--board:light-dark(#c9a877,#5a4630);--piece:light-dark(#f7ead2,#3d3123);--grain:light-dark(#dfc8a2,#4f3f2c);--pstroke:light-dark(#7a5a33,#d2ad78);--red:light-dark(#c4351c,#ff7d60);--redbg:light-dark(#fbe7e2,#3a1f19);--shadow:light-dark(0 1px 2px rgba(60,40,20,.06),0 1px 2px rgba(0,0,0,.3))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.appbar{background:linear-gradient(180deg,var(--bar2),var(--bar));color:var(--barink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px;position:relative;overflow:hidden}
+.appbar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(178deg,transparent 0 9px,rgba(255,255,255,.025) 9px 11px,transparent 11px 23px);pointer-events:none}
+.appbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:44px;height:44px;border-radius:11px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+h1{font:700 clamp(26px,4vw,36px)/1 "Barlow Condensed",sans-serif;letter-spacing:-.005em;margin:0}
+.brand small{display:block;font-size:13px;opacity:.7;margin-top:2px}
+.bar-right{display:flex;align-items:center;gap:10px}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.08);padding:4px;border-radius:12px}
+.tabs a{display:flex;align-items:center;gap:8px;font:700 18px/1 "Barlow Condensed",sans-serif;padding:10px 16px;border-radius:9px;color:var(--barink);text-decoration:none;opacity:.8}
+.tabs a svg{width:20px;height:20px}
+.tabs a[aria-current=page]{background:var(--barink);color:var(--bar);opacity:1}
+.install{border:1.5px solid rgba(255,255,255,.35);color:var(--barink);background:transparent}
+.install:hover{background:rgba(255,255,255,.1)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{padding-block:24px 48px}
+.grid{display:grid;grid-template-columns:380px minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.card+.card{margin-top:16px}
+h2{font:700 23px/1.1 "Barlow Condensed",sans-serif;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+h2 i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--piece);color:var(--pstroke);font-style:normal}
+h2 i svg{width:18px;height:18px}
+h3{font:600 17px/1.2 Barlow,sans-serif;margin:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute)}
+label input{margin-top:5px}
+input[type=text]{width:100%;font:500 17px Barlow,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);transition:border-color .15s}
+input[type=text]:hover{border-color:var(--mute)}
+input[type=text]:focus{border-color:var(--red);outline:none;background:var(--panel)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+button{font:600 15px Barlow,sans-serif;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:44px}
+button:hover{border-color:var(--mute)}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button.main:hover{filter:brightness(1.07)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pieces{width:100%;border-collapse:collapse;font-size:15px}
+.pieces th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;padding:0 4px 6px}
+.pieces td{padding:3px 2px}
+.pieces input[type=text]{padding:8px 7px;font-size:16px;border-radius:8px}
+.pieces .del{min-height:38px;padding:4px 10px;color:var(--mute);border-color:transparent;background:transparent;font-size:20px;line-height:1}
+.pieces .del:hover{color:var(--red)}
+.c-n{width:34%}.c-d{width:20%}.c-q{width:13%}.c-r{width:8%;text-align:center}
+.hint{font-size:14px;color:var(--mute);margin:10px 0 0}
+.warn{background:var(--redbg);color:var(--red);border-radius:10px;padding:10px 12px;font-weight:600;font-size:15px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:4px 20px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.stat b{display:block;font:700 clamp(30px,4vw,42px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.stat span{font-size:14px;color:var(--mute)}
+.stat.hot b{color:var(--red)}
+.board{margin-bottom:26px}
+.board-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:8px}
+.board-head span{color:var(--mute);font-size:15px}
+.board svg{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 2px 6px rgba(60,40,20,.15)}
+.board svg text{paint-order:stroke;stroke:var(--piece);stroke-width:.25em;fill:var(--ink);font-family:Barlow,sans-serif}
+.cutlist{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--mute);margin-top:10px}
+.cutlist span{background:var(--field);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.cutlist b{color:var(--ink);font-weight:700}
+.fig{position:relative;height:min(60vh,460px);min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font-family:Barlow,sans-serif;paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.scroll{overflow-x:auto}
+table.res{width:100%;border-collapse:collapse;font-size:16px}
+table.res th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--ink)}
+table.res td{padding:9px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.res td.big{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:16px;padding:4px;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.seg button{border:0;border-radius:9px;background:transparent;font:700 17px "Barlow Condensed",sans-serif;color:var(--mute)}
+.seg button[aria-checked=true]{background:var(--bar);color:var(--barink)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.bottomnav{display:none}
+.ios{display:none;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.out{order:-1}#police .out{order:0}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .tabs{display:none}
+ .bottomnav{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bar);padding:6px max(10px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-right,0px));box-shadow:0 -2px 12px rgba(0,0,0,.2)}
+ .bottomnav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--barink);opacity:.6;text-decoration:none;font:600 13px Barlow,sans-serif;padding:6px;border-radius:10px}
+ .bottomnav a svg{width:24px;height:24px}
+ .bottomnav a[aria-current=page]{opacity:1;background:rgba(255,255,255,.1)}
+ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+ .card{padding:16px;border-radius:14px}
+ table.res{font-size:14px}table.res td,table.res th{padding:7px 4px}.c-r{width:10%}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-saw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 11h9M12 14h9"/></g></symbol>
+ <symbol id="i-shelf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 9h16M4 15h16"/></g></symbol>
+ <symbol id="i-board" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v4l9 4 9-4V7"/></g></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></g></symbol>
+</svg>
+<header class="appbar">
+ <div class="wrap">
+  <div class="brand"><img src="icon.svg" alt="" onerror="this.remove()"><div><h1>Stolarski kalkulator</h1><small>Krojenje ploča i rupe za police</small></div></div>
+  <div class="bar-right">
+   <nav class="tabs" aria-label="Sekcije"><a href="#krojenje" data-tab="krojenje"><svg><use href="#i-saw"/></svg>Krojenje ploča</a><a href="#police" data-tab="police"><svg><use href="#i-shelf"/></svg>Rupe za police</a></nav>
+   <button class="install" id="install" hidden>Instaliraj</button>
+  </div>
+ </div>
+</header>
+<nav class="bottomnav" aria-label="Sekcije"><a href="#krojenje" data-tab="krojenje"><svg><use href="#i-saw"/></svg>Krojenje</a><a href="#police" data-tab="police"><svg><use href="#i-shelf"/></svg>Police</a></nav>
+
+<main class="wrap">
+<div class="ios" id="ios">Za instalaciju na iPhone-u: dodirni <b>Podeli</b> pa <b>Dodaj na početni ekran</b>.</div>
+<section id="krojenje">
+ <div class="grid">
+  <div>
+   <div class="card">
+    <h2><i><svg><use href="#i-board"/></svg></i>Ploča</h2>
+    <div class="row">
+     <label>Dužina (mm)<input type="text" inputmode="decimal" id="bw"></label>
+     <label>Širina (mm)<input type="text" inputmode="decimal" id="bh"></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+     <label>Debljina reza (mm)<input type="text" inputmode="decimal" id="kerf"></label>
+     <label>Obrez ivica (mm)<input type="text" inputmode="decimal" id="trim"></label>
+    </div>
+    <p class="hint">Standardna iverica 2800 × 2070 mm. Rez testere je obično 3–4 mm.</p>
+   </div>
+   <div class="card">
+    <h2><i><svg><use href="#i-list"/></svg></i>Delovi za sečenje</h2>
+    <table class="pieces">
+     <thead><tr><th class="c-n">Naziv</th><th class="c-d">Dužina</th><th class="c-d">Širina</th><th class="c-q">Kom</th><th class="c-r" title="Dozvoli okretanje (isključi ako je bitan smer šare)">Okr.</th><th></th></tr></thead>
+     <tbody id="plist"></tbody>
+    </table>
+    <p class="hint">„Okr.“ dozvoljava okretanje dela za 90°. Isključi ga za delove gde je bitan smer šare (npr. vrata, fronte).</p>
+    <div class="btns">
+     <button class="main" id="add">+ Dodaj deo</button>
+     <button id="clear">Obriši sve</button>
+     <button id="sample">Primer</button>
+    </div>
+   </div>
+  </div>
+  <div class="out" id="cutout"></div>
+ </div>
+</section>
+
+<section id="police" hidden>
+ <div class="grid">
+  <div>
+   <div class="card">
+    <h2><i><svg><use href="#i-shelf"/></svg></i>Element</h2>
+    <div class="seg" role="radiogroup" aria-label="Šta se meri">
+     <button type="button" id="m-out" role="radio">Ceo element</button>
+     <button type="button" id="m-in" role="radio">Unutrašnja visina</button>
+    </div>
+    <label><span id="shlab">Visina elementa (cm)</span><input type="text" inputmode="decimal" id="sh"></label>
+    <div class="row" style="margin-top:12px">
+     <label>Broj polica<input type="text" inputmode="numeric" id="n"></label>
+     <label>Debljina materijala (cm)<input type="text" inputmode="decimal" id="ts"></label>
+    </div>
+    <p class="hint" id="mhint"></p>
+    <div id="pwarn"></div>
+    <details style="margin-top:14px"><summary class="hint" style="cursor:pointer">Nosač police (opciono)</summary>
+     <label style="margin-top:10px">Debljina nosača (mm)<input type="text" inputmode="decimal" id="pd"></label>
+     <p class="hint">Rupa se buši pola prečnika nosača ispod police, da polica legne tačno na nosač. Ostavi 0 za mere do same donje ivice police (polica leži na toj visini). Ako upišeš debljinu nosača, npr. 3, rupa se pomera za pola te mere niže (1,5 mm).</p>
+    </details>
+   </div>
+  </div>
+  <div class="out" id="shelfout"></div>
+ </div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
+const f=(x,d=1)=>{const s=(Math.round(x*10**d)/10**d).toFixed(d).replace('.',',');return s.includes(',')?s.replace(/0+$/,'').replace(/,$/,''):s};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---------- tabs ---------- */
+function route(){const t=location.hash==='#police'?'police':'krojenje';
+ $('krojenje').hidden=t!=='krojenje';$('police').hidden=t!=='police';
+ document.querySelectorAll('[data-tab]').forEach(a=>a.dataset.tab===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(t==='police')drawShelf()}
+addEventListener('hashchange',route);
+
+/* ---------- cutting ---------- */
+const SAMPLE=[
+ {n:'Stranica',w:720,h:560,q:2,r:true},{n:'Dno',w:764,h:560,q:1,r:true},{n:'Vrh',w:764,h:560,q:1,r:true},
+ {n:'Polica',w:762,h:540,q:3,r:true},{n:'Vrata',w:716,h:397,q:2,r:false},{n:'Fioka čelo',w:396,h:180,q:4,r:false},
+ {n:'Fioka stranica',w:500,h:150,q:8,r:true},{n:'Fioka zadnja',w:330,h:130,q:4,r:true}];
+let st=load('stol-cut')||{bw:2800,bh:2070,kerf:4,trim:10,p:SAMPLE};
+['bw','bh','kerf','trim'].forEach(k=>{$(k).value=String(st[k]).replace('.',',');$(k).addEventListener('input',()=>{st[k]=num($(k).value);calcCut()})});
+
+function renderList(){
+ $('plist').innerHTML=st.p.map((p,i)=>`<tr data-i="${i}">
+  <td><input type="text" data-k="n" value="${esc(p.n)}" aria-label="Naziv"></td>
+  <td><input type="text" inputmode="decimal" data-k="w" value="${esc(p.w)}" aria-label="Dužina"></td>
+  <td><input type="text" inputmode="decimal" data-k="h" value="${esc(p.h)}" aria-label="Širina"></td>
+  <td><input type="text" inputmode="numeric" data-k="q" value="${esc(p.q)}" aria-label="Komada"></td>
+  <td class="c-r"><input type="checkbox" data-k="r" ${p.r?'checked':''} aria-label="Dozvoli okretanje"></td>
+  <td><button class="del" aria-label="Ukloni">×</button></td></tr>`).join('');
+}
+$('plist').addEventListener('input',e=>{const t=e.target,i=+t.closest('tr').dataset.i,k=t.dataset.k;if(!k)return;
+ st.p[i][k]=k==='r'?t.checked:k==='n'?t.value:num(t.value);calcCut()});
+$('plist').addEventListener('click',e=>{if(!e.target.classList.contains('del'))return;st.p.splice(+e.target.closest('tr').dataset.i,1);renderList();calcCut()});
+$('add').onclick=()=>{st.p.push({n:'Deo '+(st.p.length+1),w:600,h:400,q:1,r:true});renderList();calcCut();
+ const ins=$('plist').querySelectorAll('tr:last-child input');ins[1]&&ins[1].focus()};
+$('clear').onclick=()=>{st.p=[];renderList();calcCut()};
+$('sample').onclick=()=>{st.p=JSON.parse(JSON.stringify(SAMPLE));renderList();calcCut()};
+
+/* guillotine packing: every layout can be cut with straight through-cuts on a panel saw */
+function packOnce(items,W,H,k,splitRule){
+ const bins=[],bad=[];
+ for(const it of items){
+  const o=[[it.w+k,it.h+k,false]];if(it.r&&it.w!==it.h)o.push([it.h+k,it.w+k,true]);
+  let pos=null;
+  for(const b of bins){pos=fit(b,o);if(pos){pos.b=b;break}}
+  if(!pos){const b={free:[{x:0,y:0,w:W+k,h:H+k}],items:[],area:0};pos=fit(b,o);if(!pos){bad.push(it);continue}pos.b=b;bins.push(b)}
+  const b=pos.b,fr=b.free[pos.fi],w=pos.w,h=pos.h;b.free.splice(pos.fi,1);
+  const rw=fr.w-w,rh=fr.h-h;
+  const horiz=splitRule==='short'?rw<rh:rw>=rh;
+  if(horiz){if(rw>0)b.free.push({x:fr.x+w,y:fr.y,w:rw,h:h});if(rh>0)b.free.push({x:fr.x,y:fr.y+h,w:fr.w,h:rh})}
+  else{if(rw>0)b.free.push({x:fr.x+w,y:fr.y,w:rw,h:fr.h});if(rh>0)b.free.push({x:fr.x,y:fr.y+h,w:w,h:rh})}
+  b.items.push({n:it.n,x:fr.x,y:fr.y,w:w-k,h:h-k,ow:it.w,oh:it.h,rot:pos.rot});b.area+=it.w*it.h;
+ }
+ return{bins,bad};
+}
+function fit(b,o){let best=null;
+ b.free.forEach((fr,fi)=>o.forEach(([w,h,rot])=>{if(w<=fr.w+1e-9&&h<=fr.h+1e-9){
+  const s=Math.min(fr.w-w,fr.h-h),l=Math.max(fr.w-w,fr.h-h);
+  if(!best||s<best.s||(s===best.s&&l<best.l))best={fi,w,h,rot,s,l}}}));
+ return best}
+const SORTS=[(a,b)=>b.w*b.h-a.w*a.h,(a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h),(a,b)=>b.h-a.h||b.w-a.w,(a,b)=>b.w-a.w||b.h-a.h,(a,b)=>(b.w+b.h)-(a.w+a.h)];
+function pack(items,W,H,k){let best=null;
+ for(const s of SORTS)for(const rule of ['short','long']){
+  const r=packOnce([...items].sort(s),W,H,k,rule);
+  const last=r.bins.length?r.bins[r.bins.length-1].area:0;
+  if(!best||r.bad.length<best.bad.length||(r.bad.length===best.bad.length&&(r.bins.length<best.bins.length||(r.bins.length===best.bins.length&&last<best.last))))best={...r,last}}
+ return best}
+
+function calcCut(){save('stol-cut',st);
+ const W=st.bw-2*st.trim,H=st.bh-2*st.trim,k=Math.max(0,st.kerf);
+ const items=[];st.p.forEach(p=>{const q=Math.max(0,Math.round(p.q));if(p.w>0&&p.h>0)for(let i=0;i<q;i++)items.push({n:p.n||'Deo',w:p.w,h:p.h,r:p.r})});
+ const out=$('cutout');
+ if(W<=0||H<=0){out.innerHTML='<div class="card"><div class="warn">Unesi ispravne dimenzije ploče.</div></div>';return}
+ if(!items.length){out.innerHTML='<div class="card"><h2>Plan sečenja</h2><p class="hint">Dodaj delove levo i ovde će se pojaviti raspored po pločama.</p></div>';return}
+ const r=pack(items,W,H,k);
+ const partsA=r.bins.reduce((s,b)=>s+b.area,0),boardA=st.bw*st.bh*r.bins.length;
+ const util=boardA?partsA/boardA*100:0;
+ let h=`<div class="card"><div class="stats">
+  <div class="stat hot"><b>${r.bins.length}</b><span>${r.bins.length===1?'ploča':r.bins.length<5?'ploče':'ploča'} potrebno</span></div>
+  <div class="stat"><b>${f(util)}%</b><span>iskorišćenost</span></div>
+  <div class="stat"><b>${items.length-r.bad.length}</b><span>delova</span></div>
+  <div class="stat"><b>${f((boardA-partsA)/1e6,2)} m²</b><span>otpad</span></div></div>`;
+ if(r.bad.length)h+=`<div class="warn">Ne staje na ploču: ${[...new Set(r.bad.map(b=>`${esc(b.n)} ${f(b.w)}×${f(b.h)}`))].join(', ')}. Proveri mere ili dozvoli okretanje.</div>`;
+ r.bins.forEach((b,i)=>{
+  const u=b.area/(st.bw*st.bh)*100,fs=st.bw/34;
+  const groups={};b.items.forEach(it=>{const key=`${it.n} ${f(it.ow)}×${f(it.oh)}`;groups[key]=(groups[key]||0)+1});
+  h+=`<div class="board"><div class="board-head"><h3>Ploča ${i+1} od ${r.bins.length}</h3><span>${f(st.bw)} × ${f(st.bh)} mm · iskorišćeno ${f(u)}%</span></div>
+  <svg viewBox="0 0 ${st.bw} ${st.bh}" role="img" aria-label="Raspored delova na ploči ${i+1}">
+   <defs><pattern id="gh${i}" width="${st.bw}" height="${fs*.7}" patternUnits="userSpaceOnUse"><path d="M0 ${fs*.35}C${st.bw*.2} ${fs*.15} ${st.bw*.4} ${fs*.55} ${st.bw*.6} ${fs*.35}S${st.bw*.9} ${fs*.2} ${st.bw} ${fs*.35}" fill="none" stroke="var(--grain)" stroke-width="${st.bw/900}"/></pattern><pattern id="gv${i}" width="${fs*.7}" height="${st.bh}" patternUnits="userSpaceOnUse"><path d="M${fs*.35} 0C${fs*.15} ${st.bh*.2} ${fs*.55} ${st.bh*.4} ${fs*.35} ${st.bh*.6}S${fs*.2} ${st.bh*.9} ${fs*.35} ${st.bh}" fill="none" stroke="var(--grain)" stroke-width="${st.bw/900}"/></pattern><pattern id="cb${i}" width="${fs*.5}" height="${fs*.5}" patternUnits="userSpaceOnUse"><circle cx="${fs*.12}" cy="${fs*.15}" r="${fs*.04}" fill="var(--pstroke)" opacity=".35"/><circle cx="${fs*.36}" cy="${fs*.38}" r="${fs*.03}" fill="var(--pstroke)" opacity=".3"/></pattern></defs><rect width="${st.bw}" height="${st.bh}" fill="var(--board)"/><rect width="${st.bw}" height="${st.bh}" fill="url(#cb${i})"/>
+   <rect x="${st.trim}" y="${st.trim}" width="${W}" height="${H}" fill="none" stroke="var(--pstroke)" stroke-dasharray="${fs/2} ${fs/3}" stroke-width="${st.bw/600}" opacity=".5"/>
+   ${b.items.map(it=>{const x=it.x+st.trim,y=it.y+st.trim,lab=esc(it.n),dim=`${f(it.ow)}×${f(it.oh)}`;
+    const vert=it.h>it.w*1.3,a=vert?it.h:it.w,c=vert?it.w:it.h,cx=x+it.w/2,cy=y+it.h/2;
+    const s=Math.min(fs,c/3.2,a/(Math.max(lab.length,dim.length)*0.55));
+    return `<rect x="${x}" y="${y}" width="${it.w}" height="${it.h}" fill="var(--piece)" stroke="var(--pstroke)" stroke-width="${st.bw/500}"/><rect x="${x}" y="${y}" width="${it.w}" height="${it.h}" fill="url(#g${it.rot?'v':'h'}${i})"/>`+
+    (s>st.bw/110?`<text x="${cx}" y="${cy}" text-anchor="middle" font-size="${s}"${vert?` transform="rotate(-90 ${cx} ${cy})"`:''}><tspan x="${cx}" dy="-.15em" font-weight="600">${lab}</tspan><tspan x="${cx}" dy="1.15em">${dim}${it.rot?' ↻':''}</tspan></text>`:'')}).join('')}
+  </svg>
+  <div class="cutlist">${Object.entries(groups).map(([k2,c])=>`<span><b>${c}×</b> ${k2}</span>`).join('')}</div></div>`});
+ h+=`<p class="hint">Raspored se seče ravnim prolaznim rezovima (pogodno za formatizerku). ↻ označava okrenut deo. Mere su dužina × širina u mm.</p></div>`;
+ out.innerHTML=h}
+
+/* ---------- shelves ---------- */
+let sp=load('stol-shelf3')||{sh:84,n:4,ts:1.8,pd:0};if(!sp.mode)sp.mode='out';
+function setMode(m){sp.mode=m;$('m-out').setAttribute('aria-checked',m==='out');$('m-in').setAttribute('aria-checked',m==='in');
+ $('shlab').textContent=m==='out'?'Visina celog elementa (cm)':'Unutrašnja visina (cm)';
+ $('mhint').textContent=m==='out'?'Meriš ceo element spolja, zajedno sa dnom i vrhom. Aplikacija sama oduzima dno i vrh (2 × debljina materijala). Rupe se mere od donje ivice stranice.':'Meriš samo prostor za police, od gornje strane dna do donje strane vrha. Ništa se ne oduzima. Rupe se mere od gornje strane dna (unutrašnji pod).';
+ calcShelf()}
+$('m-out').onclick=()=>setMode('out');$('m-in').onclick=()=>setMode('in');
+['sh','n','ts','pd'].forEach(k=>{$(k).value=String(sp[k]).replace('.',',');$(k).addEventListener('input',()=>{sp[k]=num($(k).value);calcShelf()})});
+let shelfRes=null;
+function calcShelf(){save('stol-shelf3',sp);
+ const t=sp.ts,n=Math.max(0,Math.round(sp.n)),inner=sp.mode==='in'?sp.sh:sp.sh-2*t,base=sp.mode==='in'?0:t,gap=(inner-n*t)/(n+1),pin=Math.max(0,sp.pd)/20;
+ let warn='';
+ if(t>=5)warn+=`<div class="warn">Debljina ${f(t,2)} cm deluje previše. Da li ste mislili ${f(t/10,2)} cm (${f(t)} mm)?</div>`;
+ if(n<1)warn+=`<div class="warn">Upiši broj polica (najmanje 1).</div>`;
+ else if(inner<=0||gap<=0)warn+=`<div class="warn">Police ne staju: unutra ima ${f(inner,2)} cm, a ${n} polica zauzima ${f(n*t,2)} cm.</div>`;
+ $('pwarn').innerHTML=warn;
+ const rows=[];for(let i=1;i<=n;i++){const under=base+i*gap+(i-1)*t,hole=under-pin;rows.push({i,under,top:under+t,hole,fromTop:sp.sh-hole})}
+ shelfRes={n,inner,gap,rows,t,ok:n>0&&inner>0&&gap>0};
+ const out=$('shelfout');
+ if(!shelfRes.ok){out.innerHTML='<div class="card"><h2>Raspored rupa</h2><p class="hint">Ispravi mere levo.</p></div>';return}
+ out.innerHTML=`<div class="card"><div class="stats">
+  <div class="stat hot"><b>${f(gap,2)} cm</b><span>razmak između polica</span></div>
+  <div class="stat"><b>${f(inner,2)} cm</b><span>unutrašnja visina</span></div>
+  <div class="stat"><b>${n*4}</b><span>rupa ukupno</span></div></div>
+  <div class="split"><div class="fig" id="sfig"></div><div>
+  <h3 style="margin-bottom:8px">Gde bušiti rupe</h3>
+  <div class="scroll"><table class="res"><thead><tr><th>Polica</th><th>${pin>0?'Rupa':'Polica'} od ${sp.mode==='in'?'unutr. poda':'dna'} (cm)</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td>${r.i}.</td><td class="big">${f(r.hole,2)}</td></tr>`).reverse().join('')}
+  </tbody></table></div>
+  <p class="hint">${sp.mode==='in'?'Mere su od gornje strane dna (unutrašnji pod), odakle počinje prostor za police.':'Mere su od donje ivice stranice (spoljni pod elementa).'} ${pin>0?`Rupa je ${f(pin*10,1)} mm ispod police zbog nosača od ${f(sp.pd)} mm, pa polica leži tačno na nosaču.`:'Mere su do donje ivice police.'} Iste visine buši napred i pozadi, na obe stranice.</p>
+  <p class="hint">Provera: ${sp.mode==='in'?'':`dno ${f(t,2)} + `}${n+1} × ${f(gap,2)} razmaka + ${n} × ${f(t,2)} police${sp.mode==='in'?'':` + vrh ${f(t,2)}`} = ${f((sp.mode==='in'?0:2*t)+(n+1)*gap+n*t,2)} cm.</p>
+  </div></div></div>`;
+ drawShelf()}
+
+let ro=null;
+function drawShelf(){const s=$('sfig');if(!s||!shelfRes||!shelfRes.ok||$('police').hidden)return;
+ if(ro)ro.disconnect();ro=new ResizeObserver(()=>paint(s));ro.observe(s);paint(s)}
+function paint(s){const Wp=s.clientWidth,Hp=s.clientHeight;if(!Wp||!Hp)return;
+ const {rows,gap,t,inner}=shelfRes,Ht=inner+2*t,D=Ht*.6,off=sp.mode==='in'?t:0,base=sp.mode==='in'?0:t;
+ const mL=16,mR=Math.min(110,Wp*.3),mT=26,mB=30;
+ const sc=Math.min((Wp-mL-mR)/D,(Hp-mT-mB)/Ht);
+ const pw=D*sc,ph=Ht*sc,ts=Math.max(2,t*sc),x0=mL+(Wp-mL-mR-pw)/2,y0=mT,Y=v=>y0+ph-(v+off)*sc;
+ const r=Math.max(3,sp.pd/20*sc);
+ let g=`<rect x="${x0}" y="${y0}" width="${pw}" height="${ph}" fill="var(--panel)" stroke="var(--pstroke)" stroke-width="1"/>`;
+ [[x0,y0,ts,ph],[x0+pw-ts,y0,ts,ph],[x0+ts,y0,pw-2*ts,ts],[x0+ts,y0+ph-ts,pw-2*ts,ts]].forEach(([x,y,w,h])=>g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--board)" stroke="var(--pstroke)"/>`);
+ rows.forEach(rw=>{g+=`<rect x="${x0+ts}" y="${Y(rw.top)}" width="${pw-2*ts}" height="${ts}" fill="var(--board)" stroke="var(--pstroke)"/>`;
+  [x0+ts+r+2,x0+pw-ts-r-2].forEach(cx=>g+=`<circle cx="${cx}" cy="${Y(rw.hole)}" r="${r}" fill="var(--red)"/>`);
+  g+=`<line x1="${x0+pw+2}" x2="${x0+pw+12}" y1="${Y(rw.hole)}" y2="${Y(rw.hole)}" stroke="var(--red)"/>
+   <text x="${x0+pw+16}" y="${Y(rw.hole)+5}" font-size="14" font-weight="700" fill="var(--red)">${f(rw.hole,2)}</text>`});
+ if(gap*sc>22){const gx=x0+pw/2,y1=base,y2=base+gap;
+  g+=`<line x1="${gx}" x2="${gx}" y1="${Y(y1)}" y2="${Y(y2)}" stroke="var(--ink)" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text x="${gx+6}" y="${(Y(y1)+Y(y2))/2+5}" font-size="14" fill="var(--ink)">${f(gap,2)}</text>`}
+ g+=`<text x="${x0}" y="${y0-9}" font-size="13" fill="var(--mute)">${sp.mode==='in'?`unutra ${f(inner,2)} cm`:`${f(Ht,2)} cm`}</text><text x="${x0}" y="${y0+ph+19}" font-size="13" fill="var(--mute)">${sp.mode==='in'?'0 = unutrašnji pod':'dno · 0'}</text>`;
+ s.innerHTML=`<svg role="img" aria-label="Element sa policama i rupama za nosače"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="var(--ink)"/></marker></defs>${g}</svg>`}
+
+renderList();calcCut();setMode(sp.mode);route();
+
+/* ---------- install (PWA) ---------- */
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false});
+$('install').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('install').hidden=true};
+addEventListener('appinstalled',()=>{$('install').hidden=true});
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))$('ios').style.display='block';
+if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+}
+</script>
+</body>
+</html>
