@@ -52,7 +52,7 @@ h2{font:700 23px/1.1 "Barlow Condensed",sans-serif;margin:0 0 14px;display:flex;
 h2 i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--piece);color:var(--pstroke);font-style:normal}
 h2 i svg{width:18px;height:18px}
 h3{font:600 17px/1.2 Barlow,sans-serif;margin:0}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;align-items:end}
 label{display:block;font-size:14px;font-weight:600;color:var(--mute)}
 label input{margin-top:5px}
 input[type=text]{width:100%;font:500 17px Barlow,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);transition:border-color .15s}
@@ -110,6 +110,52 @@ table.res td.big{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--red)}
  .card{padding:16px;border-radius:14px}
  table.res{font-size:14px}table.res td,table.res th{padding:7px 4px}.c-r{width:10%}
 }
+.tabs a,.bottomnav a{white-space:nowrap}
+.proj{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:16px}
+.proj label{flex:1 1 180px}
+.proj select{width:100%;font:500 16px Barlow,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);margin-top:5px;min-height:46px}
+.proj button{min-height:46px}
+button.danger{color:var(--red)}
+.plist-head,.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr) 58px 34px;gap:6px;align-items:center}
+.plist-head{font-size:13px;font-weight:600;color:var(--mute);padding:0 2px 4px}
+.prow{padding:10px 0;border-top:1px solid var(--line)}
+.prow .pn{grid-column:1/5}
+.prow input[type=text]{padding:8px 8px;font-size:16px;border-radius:8px}
+.prow .del{grid-column:5;min-height:38px;padding:0;color:var(--mute);border-color:transparent;background:transparent;font-size:22px;line-height:1}
+.prow .del:hover{color:var(--red)}
+.okr{display:grid;place-items:center}
+.kant{width:58px;height:40px;cursor:pointer;display:block}
+.kant .e{stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.kant .e.on{stroke:var(--red)}
+.kant .hit{stroke:transparent;stroke-width:14;cursor:pointer}
+.kant rect{fill:var(--piece);stroke:none}
+.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+.listtbl{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 22px}
+.listtbl th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:6px;border-bottom:2px solid var(--ink)}
+.listtbl td{padding:7px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.listtbl td.n{white-space:nowrap}
+.listtbl tfoot td{font-weight:700;border-bottom:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--bar);color:var(--barink);padding:12px 18px;border-radius:12px;font-weight:600;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.sub{font:700 19px/1.2 "Barlow Condensed",sans-serif;margin:22px 0 8px}
+.other{font-size:15px;color:var(--ink);margin:0;padding-left:18px}
+.other li{margin:3px 0}
+.chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:500;font-size:15px;margin-top:12px}
+.efig{position:relative;height:min(52vh,420px);min-height:300px}
+.efig>svg{position:absolute;inset:0;width:100%;height:100%}
+.efig svg text{font-family:Barlow,sans-serif;paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:700px){.bottomnav{grid-template-columns:1fr 1fr 1fr}.prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr) 58px 34px}}
+@media print{
+ .appbar,.bottomnav,.ios,#krojenje .grid>div:first-child,.actions,.toast,#element,#police{display:none!important}
+ body{background:#fff;color:#000}
+ main{padding:0}
+ .grid{display:block}
+ .card{border:0;box-shadow:none;padding:0}
+ .board{break-inside:avoid}
+ #printhead{display:block!important}
+}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -121,20 +167,83 @@ table.res td.big{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--red)}
 </svg>
 <header class="appbar">
  <div class="wrap">
-  <div class="brand"><img src="icon.svg" alt="" onerror="this.remove()"><div><h1>Stolarski kalkulator</h1><small>Krojenje ploča i rupe za police</small></div></div>
+  <div class="brand"><img src="icon.svg" alt="" onerror="this.remove()"><div><h1>Stolarski kalkulator</h1><small>Elementi, krojenje ploča i rupe za police</small></div></div>
   <div class="bar-right">
-   <nav class="tabs" aria-label="Sekcije"><a href="#krojenje" data-tab="krojenje"><svg><use href="#i-saw"/></svg>Krojenje ploča</a><a href="#police" data-tab="police"><svg><use href="#i-shelf"/></svg>Rupe za police</a></nav>
+   <nav class="tabs" aria-label="Sekcije"><a href="#element" data-tab="element"><svg><use href="#i-cab"/></svg>Element</a><a href="#krojenje" data-tab="krojenje"><svg><use href="#i-saw"/></svg>Krojenje</a><a href="#police" data-tab="police"><svg><use href="#i-shelf"/></svg>Police</a></nav>
    <button class="install" id="install" hidden>Instaliraj</button>
   </div>
  </div>
 </header>
-<nav class="bottomnav" aria-label="Sekcije"><a href="#krojenje" data-tab="krojenje"><svg><use href="#i-saw"/></svg>Krojenje</a><a href="#police" data-tab="police"><svg><use href="#i-shelf"/></svg>Police</a></nav>
+<nav class="bottomnav" aria-label="Sekcije"><a href="#element" data-tab="element"><svg><use href="#i-cab"/></svg>Element</a><a href="#krojenje" data-tab="krojenje"><svg><use href="#i-saw"/></svg>Krojenje</a><a href="#police" data-tab="police"><svg><use href="#i-shelf"/></svg>Police</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-cab" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2"/></g></symbol>
+ <symbol id="i-money" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></g></symbol>
+ <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
 
 <main class="wrap">
 <div class="ios" id="ios">Za instalaciju na iPhone-u: dodirni <b>Podeli</b> pa <b>Dodaj na početni ekran</b>.</div>
-<section id="krojenje">
+
+<section id="element" hidden>
  <div class="grid">
   <div>
+   <div class="card">
+    <h2><i><svg><use href="#i-cab"/></svg></i>Mere elementa</h2>
+    <label>Naziv elementa<input type="text" id="e-name"></label>
+    <div class="row" style="margin-top:12px">
+     <label>Širina (cm)<input type="text" inputmode="decimal" id="e-W"></label>
+     <label>Visina (cm)<input type="text" inputmode="decimal" id="e-H"></label>
+     <label>Dubina (cm)<input type="text" inputmode="decimal" id="e-D"></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+     <label>Debljina materijala (cm)<input type="text" inputmode="decimal" id="e-t"></label>
+     <label>Komada elementa<input type="text" inputmode="numeric" id="e-q"></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="e-back"> Leđa od lesonita (HDF)</label>
+   </div>
+   <div class="card">
+    <h2><i><svg><use href="#i-list"/></svg></i>Front</h2>
+    <div class="seg seg3" role="radiogroup" aria-label="Front">
+     <button type="button" role="radio" data-front="none">Otvoren</button>
+     <button type="button" role="radio" data-front="doors">Vrata</button>
+     <button type="button" role="radio" data-front="drawers">Fioke</button>
+    </div>
+    <div id="f-doors">
+     <div class="row">
+      <label>Broj vrata<input type="text" inputmode="numeric" id="e-nd"></label>
+      <label>Broj polica<input type="text" inputmode="numeric" id="e-ns"></label>
+     </div>
+    </div>
+    <div id="f-drawers">
+     <div class="row">
+      <label>Broj fioka<input type="text" inputmode="numeric" id="e-nf"></label>
+      <label>Vodilice po strani (mm)<input type="text" inputmode="decimal" id="e-slide"></label>
+     </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+     <label>Fuga (mm)<input type="text" inputmode="decimal" id="e-gap"></label>
+    </div>
+    <p class="hint" id="e-hint"></p>
+   </div>
+  </div>
+  <div class="out" id="elout"></div>
+ </div>
+</section>
+
+<section id="krojenje" hidden>
+ <div class="grid">
+  <div>
+   <div class="card">
+    <h2><i><svg><use href="#i-folder"/></svg></i>Projekat</h2>
+    <div class="proj">
+     <label>Otvoreni projekat<select id="pj-sel"></select></label>
+    </div>
+    <label>Naziv projekta<input type="text" id="pj-name"></label>
+    <div class="btns">
+     <button id="pj-new">+ Novi projekat</button>
+     <button id="pj-del" class="danger">Obriši projekat</button>
+    </div>
+   </div>
    <div class="card">
     <h2><i><svg><use href="#i-board"/></svg></i>Ploča</h2>
     <div class="row">
@@ -144,21 +253,30 @@ table.res td.big{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--red)}
     <div class="row" style="margin-top:12px">
      <label>Debljina reza (mm)<input type="text" inputmode="decimal" id="kerf"></label>
      <label>Obrez ivica (mm)<input type="text" inputmode="decimal" id="trim"></label>
+     <label>Debljina kanta (mm)<input type="text" inputmode="decimal" id="kt"></label>
     </div>
-    <p class="hint">Standardna iverica 2800 × 2070 mm. Rez testere je obično 3–4 mm.</p>
+    <p class="hint">Standardna iverica 2800 × 2070 mm, rez 3–4 mm. Ako upišeš debljinu kanta (npr. 2), mera za sečenje se umanjuje za kant, pa je gotov deo tačne mere. Ostavi 0 za tanki kant.</p>
    </div>
    <div class="card">
-    <h2><i><svg><use href="#i-list"/></svg></i>Delovi za sečenje</h2>
-    <table class="pieces">
-     <thead><tr><th class="c-n">Naziv</th><th class="c-d">Dužina</th><th class="c-d">Širina</th><th class="c-q">Kom</th><th class="c-r" title="Dozvoli okretanje (isključi ako je bitan smer šare)">Okr.</th><th></th></tr></thead>
-     <tbody id="plist"></tbody>
-    </table>
-    <p class="hint">„Okr.“ dozvoljava okretanje dela za 90°. Isključi ga za delove gde je bitan smer šare (npr. vrata, fronte).</p>
+    <h2><i><svg><use href="#i-list"/></svg></i>Delovi (gotove mere)</h2>
+    <div class="plist-head"><span>Dužina</span><span>Širina</span><span>Kom</span><span>Kant</span><span>Okr.</span></div>
+    <div id="plist"></div>
+    <p class="hint">Kant: dodirni ivicu na sličici. Gornja i donja ivica su duž dužine, leva i desna duž širine. „Okr.“ dozvoljava okretanje dela; isključi za vrata i fronte zbog šare.</p>
     <div class="btns">
      <button class="main" id="add">+ Dodaj deo</button>
      <button id="clear">Obriši sve</button>
      <button id="sample">Primer</button>
     </div>
+   </div>
+   <div class="card">
+    <h2><i><svg><use href="#i-money"/></svg></i>Cena</h2>
+    <div class="money">
+     <label>Ploča (din)<input type="text" inputmode="decimal" id="c-board"></label>
+     <label>Kant (din/m)<input type="text" inputmode="decimal" id="c-edge"></label>
+     <label>Sečenje (din/ploči)<input type="text" inputmode="decimal" id="c-cut"></label>
+     <label>Lesonit (din/m²)<input type="text" inputmode="decimal" id="c-hdf"></label>
+    </div>
+    <p class="hint">Upiši svoje cene. Kant se računa sa dodatkom od 3 cm po ivici.</p>
    </div>
   </div>
   <div class="out" id="cutout"></div>
@@ -183,7 +301,7 @@ table.res td.big{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--red)}
     <div id="pwarn"></div>
     <details style="margin-top:14px"><summary class="hint" style="cursor:pointer">Nosač police (opciono)</summary>
      <label style="margin-top:10px">Debljina nosača (mm)<input type="text" inputmode="decimal" id="pd"></label>
-     <p class="hint">Rupa se buši pola prečnika nosača ispod police, da polica legne tačno na nosač. Ostavi 0 za mere do same donje ivice police (polica leži na toj visini). Ako upišeš debljinu nosača, npr. 3, rupa se pomera za pola te mere niže (1,5 mm).</p>
+     <p class="hint">Ostavi 0 za mere do same donje ivice police (polica leži na toj visini). Ako upišeš debljinu nosača, npr. 3, rupa se pomera za pola te mere niže (1,5 mm).</p>
     </details>
    </div>
   </div>
@@ -191,48 +309,87 @@ table.res td.big{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--red)}
  </div>
 </section>
 </main>
+<div class="toast" id="toast" hidden></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
 const f=(x,d=1)=>{const s=(Math.round(x*10**d)/10**d).toFixed(d).replace('.',',');return s.includes(',')?s.replace(/0+$/,'').replace(/,$/,''):s};
+const din=x=>Math.round(x).toLocaleString('sr-RS')+' din';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const plur=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&(h<12||h>14))?b:c};
+let toastT;function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
 
 /* ---------- tabs ---------- */
-function route(){const t=location.hash==='#police'?'police':'krojenje';
- $('krojenje').hidden=t!=='krojenje';$('police').hidden=t!=='police';
- document.querySelectorAll('[data-tab]').forEach(a=>a.dataset.tab===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(t==='police')drawShelf()}
+const TABS=['element','krojenje','police'];
+function route(){const h=location.hash.slice(1),t=TABS.includes(h)?h:'krojenje';
+ TABS.forEach(x=>$(x).hidden=x!==t);
+ document.querySelectorAll('[data-tab]').forEach(a=>a.dataset.tab===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(t==='police')drawShelf();if(t==='element')drawEl()}
 addEventListener('hashchange',route);
 
-/* ---------- cutting ---------- */
+/* ---------- projects ---------- */
 const SAMPLE=[
- {n:'Stranica',w:720,h:560,q:2,r:true},{n:'Dno',w:764,h:560,q:1,r:true},{n:'Vrh',w:764,h:560,q:1,r:true},
- {n:'Polica',w:762,h:540,q:3,r:true},{n:'Vrata',w:716,h:397,q:2,r:false},{n:'Fioka čelo',w:396,h:180,q:4,r:false},
- {n:'Fioka stranica',w:500,h:150,q:8,r:true},{n:'Fioka zadnja',w:330,h:130,q:4,r:true}];
-let st=load('stol-cut')||{bw:2800,bh:2070,kerf:4,trim:10,p:SAMPLE};
-['bw','bh','kerf','trim'].forEach(k=>{$(k).value=String(st[k]).replace('.',',');$(k).addEventListener('input',()=>{st[k]=num($(k).value);calcCut()})});
+ {n:'Stranica',w:720,h:560,q:2,r:true,k:[1,0,0,0]},{n:'Dno',w:764,h:560,q:1,r:true,k:[1,0,0,0]},{n:'Vrh',w:764,h:560,q:1,r:true,k:[1,0,0,0]},
+ {n:'Polica',w:762,h:540,q:3,r:true,k:[1,0,0,0]},{n:'Vrata',w:716,h:397,q:2,r:false,k:[1,1,1,1]},{n:'Fioka čelo',w:396,h:180,q:4,r:false,k:[1,1,1,1]},
+ {n:'Fioka stranica',w:500,h:150,q:8,r:true,k:[1,0,0,0]},{n:'Fioka zadnja',w:330,h:130,q:4,r:true,k:[1,0,0,0]}];
+const DEF_EL={name:'Donji element',W:80,H:72,D:56,t:1.8,q:1,back:true,front:'doors',nd:2,ns:1,nf:3,slide:12.5,gap:3};
+const newState=()=>({bw:2800,bh:2070,kerf:4,trim:10,kt:0,price:{board:0,edge:0,cut:0,hdf:0},p:[],el:clone(DEF_EL)});
+let PJ=load('stol-projects');
+if(!PJ){const old=load('stol-cut');const s0=Object.assign(newState(),old||{},{p:(old&&old.p)||clone(SAMPLE)});PJ={cur:'p1',list:[{id:'p1',name:'Moj projekat',st:s0}]};}
+let st;
+function fix(s){const d=newState();for(const k in d)if(s[k]==null)s[k]=d[k];s.price=Object.assign(d.price,s.price);s.el=Object.assign(clone(DEF_EL),s.el);s.p.forEach(p=>{if(!p.k)p.k=[0,0,0,0]});return s}
+function curP(){return PJ.list.find(x=>x.id===PJ.cur)||PJ.list[0]}
+function saveAll(){save('stol-projects',PJ)}
+const CUTF=['bw','bh','kerf','trim','kt'],PRICEF={'c-board':'board','c-edge':'edge','c-cut':'cut','c-hdf':'hdf'};
+function openProject(id){PJ.cur=id;const P=curP();PJ.cur=P.id;st=fix(P.st);
+ $('pj-sel').innerHTML=PJ.list.map(x=>`<option value="${esc(x.id)}"${x.id===P.id?' selected':''}>${esc(x.name)}</option>`).join('');
+ $('pj-name').value=P.name;
+ CUTF.forEach(k=>$(k).value=String(st[k]).replace('.',','));
+ for(const id in PRICEF)$(id).value=st.price[PRICEF[id]]?String(st.price[PRICEF[id]]).replace('.',','):'';
+ fillEl();renderList();calcCut();calcEl()}
+$('pj-sel').onchange=e=>{openProject(e.target.value);saveAll()};
+$('pj-name').oninput=e=>{curP().name=e.target.value||'Bez naziva';const o=$('pj-sel').selectedOptions[0];if(o)o.textContent=curP().name;saveAll();calcCut()};
+$('pj-new').onclick=()=>{const id='p'+Date.now();PJ.list.push({id,name:'Projekat '+(PJ.list.length+1),st:newState()});openProject(id);saveAll();$('pj-name').select();toast('Napravljen novi projekat')};
+let delArm=0;
+$('pj-del').onclick=()=>{const b=$('pj-del');if(!delArm){delArm=1;b.textContent='Sigurno? Dodirni ponovo';setTimeout(()=>{delArm=0;b.textContent='Obriši projekat'},3000);return}
+ delArm=0;b.textContent='Obriši projekat';const name=curP().name;PJ.list=PJ.list.filter(x=>x.id!==PJ.cur);
+ if(!PJ.list.length)PJ.list.push({id:'p'+Date.now(),name:'Moj projekat',st:newState()});openProject(PJ.list[0].id);saveAll();toast('Obrisan: '+name)};
+CUTF.forEach(k=>$(k).addEventListener('input',()=>{st[k]=num($(k).value);calcCut()}));
+for(const id in PRICEF)$(id).addEventListener('input',()=>{st.price[PRICEF[id]]=num($(id).value);calcCut()});
 
+/* ---------- piece list ---------- */
+const kantSvg=k=>`<svg class="kant" viewBox="0 0 58 40" role="group" aria-label="Kant ivice">
+ <rect x="9" y="8" width="40" height="24" rx="2"/>
+ ${[[9,6,49,6],[51,8,51,32],[9,34,49,34],[7,8,7,32]].map((c,e)=>`<line class="e${k[e]?' on':''}" x1="${c[0]}" y1="${c[1]}" x2="${c[2]}" y2="${c[3]}"/><line class="hit" data-e="${e}" x1="${c[0]}" y1="${c[1]}" x2="${c[2]}" y2="${c[3]}"><title>${['Gornja (dužina)','Desna (širina)','Donja (dužina)','Leva (širina)'][e]}</title></line>`).join('')}</svg>`;
 function renderList(){
- $('plist').innerHTML=st.p.map((p,i)=>`<tr data-i="${i}">
-  <td><input type="text" data-k="n" value="${esc(p.n)}" aria-label="Naziv"></td>
-  <td><input type="text" inputmode="decimal" data-k="w" value="${esc(p.w)}" aria-label="Dužina"></td>
-  <td><input type="text" inputmode="decimal" data-k="h" value="${esc(p.h)}" aria-label="Širina"></td>
-  <td><input type="text" inputmode="numeric" data-k="q" value="${esc(p.q)}" aria-label="Komada"></td>
-  <td class="c-r"><input type="checkbox" data-k="r" ${p.r?'checked':''} aria-label="Dozvoli okretanje"></td>
-  <td><button class="del" aria-label="Ukloni">×</button></td></tr>`).join('');
+ $('plist').innerHTML=st.p.map((p,i)=>`<div class="prow" data-i="${i}">
+  <input type="text" class="pn" data-k="n" value="${esc(p.n)}" aria-label="Naziv">
+  <button class="del" aria-label="Ukloni deo">×</button>
+  <input type="text" inputmode="decimal" data-k="w" value="${esc(p.w)}" aria-label="Dužina">
+  <input type="text" inputmode="decimal" data-k="h" value="${esc(p.h)}" aria-label="Širina">
+  <input type="text" inputmode="numeric" data-k="q" value="${esc(p.q)}" aria-label="Komada">
+  ${kantSvg(p.k)}
+  <span class="okr"><input type="checkbox" data-k="r" ${p.r?'checked':''} aria-label="Dozvoli okretanje"></span></div>`).join('')||'<p class="hint">Lista je prazna. Dodaj deo ili prebaci delove iz kartice Element.</p>';
 }
-$('plist').addEventListener('input',e=>{const t=e.target,i=+t.closest('tr').dataset.i,k=t.dataset.k;if(!k)return;
+$('plist').addEventListener('input',e=>{const t=e.target,row=t.closest('.prow');if(!row)return;const i=+row.dataset.i,k=t.dataset.k;if(!k)return;
  st.p[i][k]=k==='r'?t.checked:k==='n'?t.value:num(t.value);calcCut()});
-$('plist').addEventListener('click',e=>{if(!e.target.classList.contains('del'))return;st.p.splice(+e.target.closest('tr').dataset.i,1);renderList();calcCut()});
-$('add').onclick=()=>{st.p.push({n:'Deo '+(st.p.length+1),w:600,h:400,q:1,r:true});renderList();calcCut();
- const ins=$('plist').querySelectorAll('tr:last-child input');ins[1]&&ins[1].focus()};
-$('clear').onclick=()=>{st.p=[];renderList();calcCut()};
-$('sample').onclick=()=>{st.p=JSON.parse(JSON.stringify(SAMPLE));renderList();calcCut()};
+$('plist').addEventListener('click',e=>{const row=e.target.closest('.prow');if(!row)return;const i=+row.dataset.i;
+ if(e.target.classList.contains('del')){st.p.splice(i,1);renderList();calcCut();return}
+ const h=e.target.closest('.hit');if(h){const ed=+h.dataset.e;st.p[i].k[ed]=st.p[i].k[ed]?0:1;
+  row.querySelectorAll('.e')[ed].classList.toggle('on',!!st.p[i].k[ed]);calcCut()}});
+$('add').onclick=()=>{st.p.push({n:'Deo '+(st.p.length+1),w:600,h:400,q:1,r:true,k:[0,0,0,0]});renderList();calcCut();
+ const ins=$('plist').querySelectorAll('.prow:last-child input[type=text]');ins[1]&&ins[1].focus()};
+let clrArm=0;
+$('clear').onclick=()=>{const b=$('clear');if(!clrArm&&st.p.length){clrArm=1;b.textContent='Sigurno?';setTimeout(()=>{clrArm=0;b.textContent='Obriši sve'},3000);return}
+ clrArm=0;b.textContent='Obriši sve';st.p=[];st.hdfList=[];st.hdfArea=0;renderList();calcCut()};
+$('sample').onclick=()=>{st.p=clone(SAMPLE);st.hdfList=[];st.hdfArea=0;renderList();calcCut()};
 
-/* guillotine packing: every layout can be cut with straight through-cuts on a panel saw */
+/* ---------- packing (guillotine: straight through-cuts, fits a panel saw) ---------- */
 function packOnce(items,W,H,k,splitRule){
  const bins=[],bad=[];
  for(const it of items){
@@ -241,11 +398,10 @@ function packOnce(items,W,H,k,splitRule){
   for(const b of bins){pos=fit(b,o);if(pos){pos.b=b;break}}
   if(!pos){const b={free:[{x:0,y:0,w:W+k,h:H+k}],items:[],area:0};pos=fit(b,o);if(!pos){bad.push(it);continue}pos.b=b;bins.push(b)}
   const b=pos.b,fr=b.free[pos.fi],w=pos.w,h=pos.h;b.free.splice(pos.fi,1);
-  const rw=fr.w-w,rh=fr.h-h;
-  const horiz=splitRule==='short'?rw<rh:rw>=rh;
+  const rw=fr.w-w,rh=fr.h-h,horiz=splitRule==='short'?rw<rh:rw>=rh;
   if(horiz){if(rw>0)b.free.push({x:fr.x+w,y:fr.y,w:rw,h:h});if(rh>0)b.free.push({x:fr.x,y:fr.y+h,w:fr.w,h:rh})}
   else{if(rw>0)b.free.push({x:fr.x+w,y:fr.y,w:rw,h:fr.h});if(rh>0)b.free.push({x:fr.x,y:fr.y+h,w:w,h:rh})}
-  b.items.push({n:it.n,x:fr.x,y:fr.y,w:w-k,h:h-k,ow:it.w,oh:it.h,rot:pos.rot});b.area+=it.w*it.h;
+  b.items.push({...it,x:fr.x,y:fr.y,dw:w-k,dh:h-k,rot:pos.rot});b.area+=it.w*it.h;
  }
  return{bins,bad};
 }
@@ -262,37 +418,143 @@ function pack(items,W,H,k){let best=null;
   if(!best||r.bad.length<best.bad.length||(r.bad.length===best.bad.length&&(r.bins.length<best.bins.length||(r.bins.length===best.bins.length&&last<best.last))))best={...r,last}}
  return best}
 
-function calcCut(){save('stol-cut',st);
+const kantTxt=k=>{const d=k[0]+k[2],s=k[1]+k[3];return [d?d+'D':'',s?s+'Š':''].filter(Boolean).join(' ')||'–'};
+const cutDims=p=>({cw:p.w-(p.k[1]+p.k[3])*st.kt,ch:p.h-(p.k[0]+p.k[2])*st.kt});
+function edgeM(p){const q=Math.max(0,Math.round(p.q)),n=p.k.reduce((a,b)=>a+b,0);return q*((p.k[0]+p.k[2])*p.w+(p.k[1]+p.k[3])*p.h+n*30)/1000}
+let lastCut=null;
+function calcCut(){saveAll();
  const W=st.bw-2*st.trim,H=st.bh-2*st.trim,k=Math.max(0,st.kerf);
- const items=[];st.p.forEach(p=>{const q=Math.max(0,Math.round(p.q));if(p.w>0&&p.h>0)for(let i=0;i<q;i++)items.push({n:p.n||'Deo',w:p.w,h:p.h,r:p.r})});
- const out=$('cutout');
+ const items=[];st.p.forEach(p=>{const q=Math.max(0,Math.round(p.q)),{cw,ch}=cutDims(p);if(cw>0&&ch>0)for(let i=0;i<q;i++)items.push({n:p.n||'Deo',w:cw,h:ch,ow:p.w,oh:p.h,r:p.r,k:p.k})});
+ const out=$('cutout');lastCut=null;
  if(W<=0||H<=0){out.innerHTML='<div class="card"><div class="warn">Unesi ispravne dimenzije ploče.</div></div>';return}
- if(!items.length){out.innerHTML='<div class="card"><h2>Plan sečenja</h2><p class="hint">Dodaj delove levo i ovde će se pojaviti raspored po pločama.</p></div>';return}
+ if(!items.length){out.innerHTML='<div class="card"><h2>Plan sečenja</h2><p class="hint">Dodaj delove levo, ili napravi element u kartici Element i prebaci ga ovde.</p></div>';return}
  const r=pack(items,W,H,k);
  const partsA=r.bins.reduce((s,b)=>s+b.area,0),boardA=st.bw*st.bh*r.bins.length;
- const util=boardA?partsA/boardA*100:0;
+ const util=boardA?partsA/boardA*100:0,edge=st.p.reduce((s,p)=>s+edgeM(p),0);
+ const pr=st.price,cost={board:r.bins.length*pr.board,edge:edge*pr.edge,cut:r.bins.length*pr.cut,hdf:(st.hdfArea||0)*pr.hdf};
+ const total=cost.board+cost.edge+cost.cut+cost.hdf;
+ lastCut={r,edge,total,cost,util};
+ const nb=r.bins.length;
  let h=`<div class="card"><div class="stats">
-  <div class="stat hot"><b>${r.bins.length}</b><span>${r.bins.length===1?'ploča':r.bins.length<5?'ploče':'ploča'} potrebno</span></div>
+  <div class="stat hot"><b>${nb}</b><span>${plur(nb,'ploča','ploče','ploča')} potrebno</span></div>
   <div class="stat"><b>${f(util)}%</b><span>iskorišćenost</span></div>
-  <div class="stat"><b>${items.length-r.bad.length}</b><span>delova</span></div>
-  <div class="stat"><b>${f((boardA-partsA)/1e6,2)} m²</b><span>otpad</span></div></div>`;
- if(r.bad.length)h+=`<div class="warn">Ne staje na ploču: ${[...new Set(r.bad.map(b=>`${esc(b.n)} ${f(b.w)}×${f(b.h)}`))].join(', ')}. Proveri mere ili dozvoli okretanje.</div>`;
+  <div class="stat"><b>${f(edge,1)} m</b><span>kant trake</span></div>
+  <div class="stat"><b>${total?din(total):'–'}</b><span>${total?'cena materijala':'upiši cene levo'}</span></div></div>
+  <div class="actions"><button class="main" id="share">Pošalji listu</button><button id="copy">Kopiraj tekst</button><button id="print">Štampaj / PDF</button></div>`;
+ if(r.bad.length)h+=`<div class="warn">Ne staje na ploču: ${[...new Set(r.bad.map(b=>`${esc(b.n)} ${f(b.ow)}×${f(b.oh)}`))].join(', ')}. Proveri mere ili dozvoli okretanje.</div>`;
+ h+=`<h3 class="sub">Krojna lista · ${esc(curP().name)}</h3><div class="scroll"><table class="listtbl"><thead><tr><th>Naziv</th><th>Mera (mm)</th><th>Kom</th><th>Kant</th>${st.kt?'<th>Za sečenje</th>':''}</tr></thead><tbody>
+  ${st.p.filter(p=>p.q>0).map(p=>{const {cw,ch}=cutDims(p);return `<tr><td>${esc(p.n)}</td><td class="n">${f(p.w)} × ${f(p.h)}</td><td>${Math.round(p.q)}</td><td>${kantTxt(p.k)}</td>${st.kt?`<td class="n">${f(cw)} × ${f(ch)}</td>`:''}</tr>`}).join('')}</tbody>
+  <tfoot><tr><td>Ukupno</td><td></td><td>${items.length}</td><td>${f(edge,1)} m</td>${st.kt?'<td></td>':''}</tr></tfoot></table></div>`;
+ if(st.hdfList&&st.hdfList.length)h+=`<h3 class="sub">Lesonit (HDF), posebno</h3><ul class="other">${st.hdfList.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ if(total)h+=`<h3 class="sub">Cena</h3><ul class="other">${pr.board?`<li>Ploče: ${nb} × ${din(pr.board)} = <b>${din(cost.board)}</b></li>`:''}${pr.edge?`<li>Kant: ${f(edge,1)} m × ${din(pr.edge)} = <b>${din(cost.edge)}</b></li>`:''}${pr.cut?`<li>Sečenje: ${nb} × ${din(pr.cut)} = <b>${din(cost.cut)}</b></li>`:''}${cost.hdf?`<li>Lesonit: ${f(st.hdfArea,2)} m² × ${din(pr.hdf)} = <b>${din(cost.hdf)}</b></li>`:''}<li>Ukupno: <b>${din(total)}</b></li></ul>`;
  r.bins.forEach((b,i)=>{
   const u=b.area/(st.bw*st.bh)*100,fs=st.bw/34;
-  const groups={};b.items.forEach(it=>{const key=`${it.n} ${f(it.ow)}×${f(it.oh)}`;groups[key]=(groups[key]||0)+1});
-  h+=`<div class="board"><div class="board-head"><h3>Ploča ${i+1} od ${r.bins.length}</h3><span>${f(st.bw)} × ${f(st.bh)} mm · iskorišćeno ${f(u)}%</span></div>
+  h+=`<div class="board"><div class="board-head"><h3>Ploča ${i+1} od ${nb}</h3><span>${f(st.bw)} × ${f(st.bh)} mm · iskorišćeno ${f(u)}%</span></div>
   <svg viewBox="0 0 ${st.bw} ${st.bh}" role="img" aria-label="Raspored delova na ploči ${i+1}">
-   <defs><pattern id="gh${i}" width="${st.bw}" height="${fs*.7}" patternUnits="userSpaceOnUse"><path d="M0 ${fs*.35}C${st.bw*.2} ${fs*.15} ${st.bw*.4} ${fs*.55} ${st.bw*.6} ${fs*.35}S${st.bw*.9} ${fs*.2} ${st.bw} ${fs*.35}" fill="none" stroke="var(--grain)" stroke-width="${st.bw/900}"/></pattern><pattern id="gv${i}" width="${fs*.7}" height="${st.bh}" patternUnits="userSpaceOnUse"><path d="M${fs*.35} 0C${fs*.15} ${st.bh*.2} ${fs*.55} ${st.bh*.4} ${fs*.35} ${st.bh*.6}S${fs*.2} ${st.bh*.9} ${fs*.35} ${st.bh}" fill="none" stroke="var(--grain)" stroke-width="${st.bw/900}"/></pattern><pattern id="cb${i}" width="${fs*.5}" height="${fs*.5}" patternUnits="userSpaceOnUse"><circle cx="${fs*.12}" cy="${fs*.15}" r="${fs*.04}" fill="var(--pstroke)" opacity=".35"/><circle cx="${fs*.36}" cy="${fs*.38}" r="${fs*.03}" fill="var(--pstroke)" opacity=".3"/></pattern></defs><rect width="${st.bw}" height="${st.bh}" fill="var(--board)"/><rect width="${st.bw}" height="${st.bh}" fill="url(#cb${i})"/>
+   <defs><pattern id="gh${i}" width="${st.bw}" height="${fs*.7}" patternUnits="userSpaceOnUse"><path d="M0 ${fs*.35}C${st.bw*.2} ${fs*.15} ${st.bw*.4} ${fs*.55} ${st.bw*.6} ${fs*.35}S${st.bw*.9} ${fs*.2} ${st.bw} ${fs*.35}" fill="none" stroke="var(--grain)" stroke-width="${st.bw/900}"/></pattern><pattern id="gv${i}" width="${fs*.7}" height="${st.bh}" patternUnits="userSpaceOnUse"><path d="M${fs*.35} 0C${fs*.15} ${st.bh*.2} ${fs*.55} ${st.bh*.4} ${fs*.35} ${st.bh*.6}S${fs*.2} ${st.bh*.9} ${fs*.35} ${st.bh}" fill="none" stroke="var(--grain)" stroke-width="${st.bw/900}"/></pattern><pattern id="cb${i}" width="${fs*.5}" height="${fs*.5}" patternUnits="userSpaceOnUse"><circle cx="${fs*.12}" cy="${fs*.15}" r="${fs*.04}" fill="var(--pstroke)" opacity=".35"/><circle cx="${fs*.36}" cy="${fs*.38}" r="${fs*.03}" fill="var(--pstroke)" opacity=".3"/></pattern></defs>
+   <rect width="${st.bw}" height="${st.bh}" fill="var(--board)"/><rect width="${st.bw}" height="${st.bh}" fill="url(#cb${i})"/>
    <rect x="${st.trim}" y="${st.trim}" width="${W}" height="${H}" fill="none" stroke="var(--pstroke)" stroke-dasharray="${fs/2} ${fs/3}" stroke-width="${st.bw/600}" opacity=".5"/>
-   ${b.items.map(it=>{const x=it.x+st.trim,y=it.y+st.trim,lab=esc(it.n),dim=`${f(it.ow)}×${f(it.oh)}`;
-    const vert=it.h>it.w*1.3,a=vert?it.h:it.w,c=vert?it.w:it.h,cx=x+it.w/2,cy=y+it.h/2;
+   ${b.items.map(it=>{const x=it.x+st.trim,y=it.y+st.trim,w=it.dw,hh=it.dh,lab=esc(it.n.split(' – ').pop()),dim=`${f(it.ow)}×${f(it.oh)}`;
+    const kk=it.rot?[it.k[3],it.k[0],it.k[1],it.k[2]]:it.k,sw=st.bw/170,ins=sw/2;
+    const edges=[[x,y+ins,x+w,y+ins],[x+w-ins,y,x+w-ins,y+hh],[x,y+hh-ins,x+w,y+hh-ins],[x+ins,y,x+ins,y+hh]].map((c,e)=>kk[e]?`<line x1="${c[0]}" y1="${c[1]}" x2="${c[2]}" y2="${c[3]}" stroke="var(--red)" stroke-width="${sw}"/>`:'').join('');
+    const vert=hh>w*1.3,a=vert?hh:w,c=vert?w:hh,cx=x+w/2,cy=y+hh/2;
     const s=Math.min(fs,c/3.2,a/(Math.max(lab.length,dim.length)*0.55));
-    return `<rect x="${x}" y="${y}" width="${it.w}" height="${it.h}" fill="var(--piece)" stroke="var(--pstroke)" stroke-width="${st.bw/500}"/><rect x="${x}" y="${y}" width="${it.w}" height="${it.h}" fill="url(#g${it.rot?'v':'h'}${i})"/>`+
+    return `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="var(--piece)" stroke="var(--pstroke)" stroke-width="${st.bw/500}"/><rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="url(#g${it.rot?'v':'h'}${i})"/>${edges}`+
     (s>st.bw/110?`<text x="${cx}" y="${cy}" text-anchor="middle" font-size="${s}"${vert?` transform="rotate(-90 ${cx} ${cy})"`:''}><tspan x="${cx}" dy="-.15em" font-weight="600">${lab}</tspan><tspan x="${cx}" dy="1.15em">${dim}${it.rot?' ↻':''}</tspan></text>`:'')}).join('')}
-  </svg>
-  <div class="cutlist">${Object.entries(groups).map(([k2,c])=>`<span><b>${c}×</b> ${k2}</span>`).join('')}</div></div>`});
- h+=`<p class="hint">Raspored se seče ravnim prolaznim rezovima (pogodno za formatizerku). ↻ označava okrenut deo. Mere su dužina × širina u mm.</p></div>`;
- out.innerHTML=h}
+  </svg></div>`});
+ h+=`<p class="hint">Raspored se seče ravnim prolaznim rezovima (formatizerka). ↻ okrenut deo. Crvena ivica je kant. Mere su dužina × širina u mm.</p></div>`;
+ out.innerHTML=h;
+ $('share').onclick=shareList;$('copy').onclick=copyList;$('print').onclick=()=>{try{window.print()}catch(e){}};
+}
+function listText(){const L=lastCut,P=curP();if(!L)return'';
+ const lines=[`KROJNA LISTA – ${P.name}`,`Ploča ${f(st.bw)}×${f(st.bh)} mm, rez ${f(st.kerf)} mm${st.kt?`, kant ${f(st.kt)} mm (mere za sečenje umanjene)`:''}`,'',
+  ...st.p.filter(p=>p.q>0).map(p=>{const {cw,ch}=cutDims(p);return `${p.n}: ${f(st.kt?cw:p.w)} × ${f(st.kt?ch:p.h)} mm – ${Math.round(p.q)} kom – kant ${kantTxt(p.k)}${p.r?'':' – bez okretanja (šara)'}`}),'',
+  `Ploča: ${L.r.bins.length} kom, kant ukupno ${f(L.edge,1)} m`];
+ if(st.hdfList&&st.hdfList.length)lines.push('','Lesonit (HDF):',...st.hdfList);
+ if(L.total)lines.push(`Cena materijala: ${din(L.total)}`);
+ lines.push('','Kant: D = duža ivica, Š = kraća ivica');return lines.join('\n')}
+async function copyList(){try{await navigator.clipboard.writeText(listText());toast('Lista je kopirana')}catch(e){toast('Kopiranje nije uspelo na ovom uređaju')}}
+async function shareList(){const text=listText();if(navigator.share){try{await navigator.share({title:'Krojna lista – '+curP().name,text});return}catch(e){if(e&&e.name==='AbortError')return}}copyList()}
+
+/* ---------- element calculator ---------- */
+const EF={'e-name':'name','e-W':'W','e-H':'H','e-D':'D','e-t':'t','e-q':'q','e-nd':'nd','e-ns':'ns','e-nf':'nf','e-slide':'slide','e-gap':'gap'};
+function fillEl(){const e=st.el;for(const id in EF)$(id).value=id==='e-name'?e.name:String(e[EF[id]]).replace('.',',');$('e-back').checked=!!e.back;setFront(e.front,true)}
+for(const id in EF)$(id).addEventListener('input',()=>{st.el[EF[id]]=id==='e-name'?$(id).value:num($(id).value);calcEl()});
+$('e-back').onchange=()=>{st.el.back=$('e-back').checked;calcEl()};
+document.querySelectorAll('[data-front]').forEach(b=>b.onclick=()=>setFront(b.dataset.front));
+function setFront(fr,silent){st.el.front=fr;document.querySelectorAll('[data-front]').forEach(b=>b.setAttribute('aria-checked',b.dataset.front===fr));
+ $('f-doors').hidden=fr==='drawers';$('f-drawers').hidden=fr!=='drawers';
+ $('e-nd').closest('label').hidden=fr!=='doors';if(!silent)calcEl()}
+const SLIDES=[250,300,350,400,450,500,550,600];
+const hinges=h=>h<=900?2:h<=1600?3:h<=2000?4:5;
+let elRes=null;
+function calcEl(){saveAll();
+ const e=st.el,W=e.W*10,H=e.H*10,D=e.D*10,t=e.t*10,q=Math.max(1,Math.round(e.q)),g=Math.max(0,e.gap);
+ const parts=[],hdf=[],okov=[],warn=[];
+ if(e.t>=5)warn.push(`Debljina ${f(e.t,2)} cm deluje previše. Da li ste mislili ${f(e.t/10,2)} cm?`);
+ const iw=W-2*t;
+ if(W<=0||H<=0||D<=0||iw<=0)warn.push('Unesi širinu, visinu i dubinu elementa.');
+ const pre=e.name?e.name+' – ':'';
+ if(!warn.length||e.t<5){
+  parts.push({n:pre+'stranica',w:H,h:D,q:2*q,r:true,k:[1,0,0,0]});
+  parts.push({n:pre+'dno',w:iw,h:D,q:q,r:true,k:[1,0,0,0]});
+  parts.push({n:pre+'vrh',w:iw,h:D,q:q,r:true,k:[1,0,0,0]});
+  if(e.back)hdf.push({n:pre+'leđa',w:W-4,h:H-4,q});
+  if(e.front!=='drawers'){const ns=Math.max(0,Math.round(e.ns));
+   if(ns){parts.push({n:pre+'polica',w:iw-2,h:D-20-(e.back?3:0),q:ns*q,r:true,k:[1,0,0,0]});okov.push(`Nosači polica: ${ns*4*q} kom`)}}
+  if(e.front==='doors'){const nd=Math.max(1,Math.round(e.nd)),dw=(W-g*nd)/nd,dh=H-g;
+   parts.push({n:pre+'vrata',w:dh,h:dw,q:nd*q,r:false,k:[1,1,1,1]});
+   okov.push(`Šarke: ${hinges(dh)*nd*q} kom (${hinges(dh)} po vratima)`,`Ručke: ${nd*q} kom`)}
+  if(e.front==='drawers'){const nf=Math.max(1,Math.round(e.nf)),fh=(H-g*nf)/nf,fw=W-g;
+   const L=SLIDES.filter(s=>s<=D-20).pop();
+   const bw=iw-2*e.slide,bh=Math.max(60,Math.round(fh-50));
+   if(!L)warn.push('Element je preplitak za standardne vodilice (najmanje 25 cm).');
+   else{parts.push({n:pre+'fioka čelo',w:fw,h:fh,q:nf*q,r:false,k:[1,1,1,1]});
+    parts.push({n:pre+'fioka stranica',w:L,h:bh,q:2*nf*q,r:true,k:[1,0,0,0]});
+    parts.push({n:pre+'fioka pred./zadnja',w:bw-2*t,h:bh,q:2*nf*q,r:true,k:[1,0,0,0]});
+    hdf.push({n:pre+'dno fioke',w:bw,h:L,q:nf*q});
+    okov.push(`Vodilice ${L} mm: ${nf*q} pari`,`Ručke: ${nf*q} kom`);
+    if(bh>=fh-20)warn.push('Fioke su preniske.')}}
+ }
+ elRes={parts,hdf,okov,warn,W,H,D,t,g};
+ $('e-hint').textContent=e.front==='drawers'?`Fioke na kuglične vodilice: kutija je uža od otvora za ${f(2*e.slide)} mm. Dužina vodilice se bira prema dubini.`:e.front==='doors'?'Vrata naleću preko stranica (preklopna). Fuga je razmak između vrata i oko njih.':'Otvoren element, bez vrata i fioka.';
+ const out=$('elout');
+ const pl=parts.filter(p=>p.q>0&&p.w>0&&p.h>0);
+ out.innerHTML=`<div class="card">
+  ${warn.map(w=>`<div class="warn" style="margin:0 0 12px">${esc(w)}</div>`).join('')}
+  <div class="split"><div class="efig" id="efig"></div><div>
+   <h3 style="margin-bottom:6px">Delovi od ploče${q>1?` (za ${q} elementa)`:''}</h3>
+   <div class="scroll"><table class="listtbl"><thead><tr><th>Deo</th><th>Mera (mm)</th><th>Kom</th><th>Kant</th></tr></thead><tbody>
+   ${pl.map(p=>`<tr><td>${esc(p.n.replace(pre,''))}</td><td class="n">${f(p.w)} × ${f(p.h)}</td><td>${p.q}</td><td>${kantTxt(p.k)}</td></tr>`).join('')}</tbody></table></div>
+   ${hdf.length?`<h3 class="sub" style="margin-top:0">Lesonit (HDF)</h3><ul class="other">${hdf.map(x=>`<li>${esc(x.n.replace(pre,''))}: ${f(x.w)} × ${f(x.h)} mm – ${x.q} kom</li>`).join('')}</ul>`:''}
+   ${okov.length?`<h3 class="sub">Okov</h3><ul class="other">${okov.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   <div class="btns" style="margin-top:18px"><button class="main" id="e-add">Prebaci u krojnu listu</button>${e.front!=='drawers'&&e.ns>0?'<button id="e-shelf">Rupe za police</button>':''}</div>
+   <p class="hint">Delovi se dodaju u projekat „${esc(curP().name)}“, uz ono što je već u listi.</p>
+  </div></div></div>`;
+ $('e-add').onclick=()=>{
+  pl.forEach(p=>st.p.push({n:p.n,w:Math.round(p.w*10)/10,h:Math.round(p.h*10)/10,q:p.q,r:p.r,k:p.k.slice()}));
+  st.hdfList=(st.hdfList||[]).concat(hdf.map(x=>`${x.n}: ${f(x.w)} × ${f(x.h)} mm – ${x.q} kom`));
+  st.hdfArea=(st.hdfArea||0)+hdf.reduce((s,x)=>s+x.w*x.h*x.q/1e6,0);
+  renderList();calcCut();location.hash='#krojenje';toast(`Dodato ${pl.reduce((s,p)=>s+p.q,0)} delova u krojnu listu`)};
+ const sb=$('e-shelf');if(sb)sb.onclick=()=>{sp.mode='out';sp.sh=e.H;sp.n=Math.round(e.ns);sp.ts=e.t;['sh','n','ts'].forEach(k=>$(k).value=String(sp[k]).replace('.',','));setMode('out');location.hash='#police'};
+ drawEl()}
+let ero=null;
+function drawEl(){const s=$('efig');if(!s||!elRes||$('element').hidden)return;if(ero)ero.disconnect();ero=new ResizeObserver(()=>paintEl(s));ero.observe(s);paintEl(s)}
+function paintEl(s){const Wp=s.clientWidth,Hp=s.clientHeight;if(!Wp||!Hp)return;
+ const {W,H,t,g}=elRes,e=st.el;if(W<=0||H<=0){s.innerHTML='';return}
+ const m=34,sc=Math.min((Wp-2*m)/W,(Hp-2*m)/H),pw=W*sc,ph=H*sc,x0=(Wp-pw)/2,y0=m,ts=Math.max(2,t*sc);
+ let gg=`<rect x="${x0}" y="${y0}" width="${pw}" height="${ph}" fill="var(--panel)" stroke="var(--pstroke)"/>`;
+ [[x0,y0,ts,ph],[x0+pw-ts,y0,ts,ph],[x0+ts,y0,pw-2*ts,ts],[x0+ts,y0+ph-ts,pw-2*ts,ts]].forEach(([x,y,w,h])=>gg+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--board)" stroke="var(--pstroke)"/>`);
+ if(e.front!=='drawers'){const ns=Math.max(0,Math.round(e.ns)),gap=(H-2*t-ns*t)/(ns+1);
+  for(let i=1;i<=ns;i++){const y=y0+ph-(t+i*gap+i*t)*sc;gg+=`<rect x="${x0+ts}" y="${y}" width="${pw-2*ts}" height="${ts}" fill="var(--board)" stroke="var(--pstroke)" opacity="${e.front==='doors'?.35:1}"/>`}}
+ const gs=g*sc;
+ if(e.front==='doors'){const nd=Math.max(1,Math.round(e.nd)),dw=(pw-gs*nd)/nd;
+  for(let i=0;i<nd;i++){const x=x0+gs/2+i*(dw+gs);gg+=`<rect x="${x}" y="${y0+gs/2}" width="${dw}" height="${ph-gs}" rx="2" fill="var(--piece)" fill-opacity=".82" stroke="var(--pstroke)" stroke-width="1.5"/>`;
+   const hx=nd===1?x+dw-16:(i%2?x+12:x+dw-16);gg+=`<rect x="${hx}" y="${y0+ph*.42}" width="4" height="${Math.min(60,ph*.16)}" rx="2" fill="var(--ink)"/>`}}
+ if(e.front==='drawers'){const nf=Math.max(1,Math.round(e.nf)),fh=(ph-gs*nf)/nf;
+  for(let i=0;i<nf;i++){const y=y0+gs/2+i*(fh+gs);gg+=`<rect x="${x0+gs/2}" y="${y}" width="${pw-gs}" height="${fh}" rx="2" fill="var(--piece)" stroke="var(--pstroke)" stroke-width="1.5"/><rect x="${x0+pw/2-Math.min(40,pw*.15)}" y="${y+Math.min(14,fh*.2)}" width="${Math.min(80,pw*.3)}" height="4" rx="2" fill="var(--ink)"/>`}}
+ gg+=`<text x="${x0+pw/2}" y="${y0-12}" text-anchor="middle" font-size="14" fill="var(--mute)">${f(e.W,1)} cm</text><text x="${x0+pw+10}" y="${y0+ph/2}" font-size="14" fill="var(--mute)" transform="rotate(90 ${x0+pw+10} ${y0+ph/2})" text-anchor="middle">${f(e.H,1)} cm</text>`;
+ s.innerHTML=`<svg role="img" aria-label="Izgled elementa spreda">${gg}</svg>`}
 
 /* ---------- shelves ---------- */
 let sp=load('stol-shelf3')||{sh:84,n:4,ts:1.8,pd:0};if(!sp.mode)sp.mode='out';
@@ -349,7 +611,9 @@ function paint(s){const Wp=s.clientWidth,Hp=s.clientHeight;if(!Wp||!Hp)return;
  g+=`<text x="${x0}" y="${y0-9}" font-size="13" fill="var(--mute)">${sp.mode==='in'?`unutra ${f(inner,2)} cm`:`${f(Ht,2)} cm`}</text><text x="${x0}" y="${y0+ph+19}" font-size="13" fill="var(--mute)">${sp.mode==='in'?'0 = unutrašnji pod':'dno · 0'}</text>`;
  s.innerHTML=`<svg role="img" aria-label="Element sa policama i rupama za nosače"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="var(--ink)"/></marker></defs>${g}</svg>`}
 
-renderList();calcCut();setMode(sp.mode);route();
+
+
+openProject(PJ.cur);setMode(sp.mode);route();
 
 /* ---------- install (PWA) ---------- */
 let deferred=null;
@@ -357,7 +621,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst
 $('install').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('install').hidden=true};
 addEventListener('appinstalled',()=>{$('install').hidden=true});
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))$('ios').style.display='block';
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone&&location.hostname.endsWith('github.io'))$('ios').style.display='block';
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
 }
 </script>

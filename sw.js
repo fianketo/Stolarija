@@ -1,6 +1,6 @@
 // Service worker for Stolarski kalkulator: makes the app installable and lets it
 // open offline (network-first, cached copy as fallback).
-const CACHE_NAME = 'stolar-shell-v1';
+const CACHE_NAME = 'stolar-shell-v2';
 const SHELL_ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
