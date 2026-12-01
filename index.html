@@ -99,7 +99,7 @@ table.res td.big{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--red)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
 .bottomnav{display:none}
 .ios{display:none;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
-@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.out{order:-1}#police .out{order:0}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.out{order:-1}#police .out,#element .out{order:0}.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
  .tabs{display:none}
  .bottomnav{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bar);padding:6px max(10px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-right,0px));box-shadow:0 -2px 12px rgba(0,0,0,.2)}
@@ -155,6 +155,16 @@ button.danger{color:var(--red)}
  .board{break-inside:avoid}
  #printhead{display:block!important}
 }
+.intro{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:16px;padding:18px 20px;margin-bottom:20px}
+.intro p{margin:0;max-width:70ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:12px 0 0;font-weight:600}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps b,h2 i.num{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:700 16px/1 "Barlow Condensed",sans-serif;font-style:normal}
+h2 i.num{width:30px;height:30px}
+.seg button small{display:block;font:500 12px/1.2 Barlow,sans-serif;opacity:.75;margin-top:2px}
+.seg3 button{padding:8px 6px;line-height:1.1}
+.ptbl td small{display:block;color:var(--mute);font-size:13px}
+.summary{font-size:16px;margin:0 0 14px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -185,45 +195,52 @@ button.danger{color:var(--red)}
 <div class="ios" id="ios">Za instalaciju na iPhone-u: dodirni <b>Podeli</b> pa <b>Dodaj na početni ekran</b>.</div>
 
 <section id="element" hidden>
+ <div class="intro">
+  <h2 style="margin:0 0 6px">Proračun ormarića</h2>
+  <p>Upišeš mere ormarića i izabereš šta ima spreda. Aplikacija sama izračuna <b>sve delove koje treba iseći</b>, sa merama i kantom, i spisak okova. Na kraju jednim dugmetom prebaciš delove u krojnu listu.</p>
+  <ol class="steps"><li><b>1</b>Mere ormarića</li><li><b>2</b>Šta ima spreda</li><li><b>3</b>Delovi za sečenje</li></ol>
+ </div>
  <div class="grid">
   <div>
    <div class="card">
-    <h2><i><svg><use href="#i-cab"/></svg></i>Mere elementa</h2>
-    <label>Naziv elementa<input type="text" id="e-name"></label>
+    <h2><i class="num">1</i>Mere ormarića</h2>
+    <label>Naziv (npr. Donji element, Gornji 60)<input type="text" id="e-name"></label>
     <div class="row" style="margin-top:12px">
      <label>Širina (cm)<input type="text" inputmode="decimal" id="e-W"></label>
      <label>Visina (cm)<input type="text" inputmode="decimal" id="e-H"></label>
      <label>Dubina (cm)<input type="text" inputmode="decimal" id="e-D"></label>
     </div>
+    <p class="hint">Spoljne mere celog ormarića, sa stranicama.</p>
     <div class="row" style="margin-top:12px">
-     <label>Debljina materijala (cm)<input type="text" inputmode="decimal" id="e-t"></label>
-     <label>Komada elementa<input type="text" inputmode="numeric" id="e-q"></label>
+     <label>Debljina ploče (cm)<input type="text" inputmode="decimal" id="e-t"></label>
+     <label>Koliko ovakvih ormarića<input type="text" inputmode="numeric" id="e-q"></label>
     </div>
-    <label class="chk"><input type="checkbox" id="e-back"> Leđa od lesonita (HDF)</label>
+    <label class="chk"><input type="checkbox" id="e-back"> Ima leđa od lesonita</label>
    </div>
    <div class="card">
-    <h2><i><svg><use href="#i-list"/></svg></i>Front</h2>
-    <div class="seg seg3" role="radiogroup" aria-label="Front">
-     <button type="button" role="radio" data-front="none">Otvoren</button>
-     <button type="button" role="radio" data-front="doors">Vrata</button>
-     <button type="button" role="radio" data-front="drawers">Fioke</button>
+    <h2><i class="num">2</i>Šta ima spreda?</h2>
+    <div class="seg seg3" role="radiogroup" aria-label="Šta ima spreda">
+     <button type="button" role="radio" data-front="none">Ništa<small>otvoren, police</small></button>
+     <button type="button" role="radio" data-front="doors">Vrata<small>i police unutra</small></button>
+     <button type="button" role="radio" data-front="drawers">Fioke<small>jedna iznad druge</small></button>
     </div>
     <div id="f-doors">
      <div class="row">
       <label>Broj vrata<input type="text" inputmode="numeric" id="e-nd"></label>
-      <label>Broj polica<input type="text" inputmode="numeric" id="e-ns"></label>
+      <label>Broj polica unutra<input type="text" inputmode="numeric" id="e-ns"></label>
      </div>
     </div>
     <div id="f-drawers">
-     <div class="row">
-      <label>Broj fioka<input type="text" inputmode="numeric" id="e-nf"></label>
-      <label>Vodilice po strani (mm)<input type="text" inputmode="decimal" id="e-slide"></label>
-     </div>
-    </div>
-    <div class="row" style="margin-top:12px">
-     <label>Fuga (mm)<input type="text" inputmode="decimal" id="e-gap"></label>
+     <label>Broj fioka<input type="text" inputmode="numeric" id="e-nf"></label>
     </div>
     <p class="hint" id="e-hint"></p>
+    <details style="margin-top:12px"><summary class="hint">Dodatna podešavanja (fuga, vodilice)</summary>
+     <div class="row" style="margin-top:10px">
+      <label>Fuga (mm)<input type="text" inputmode="decimal" id="e-gap"></label>
+      <label>Vodilica po strani (mm)<input type="text" inputmode="decimal" id="e-slide"></label>
+     </div>
+     <p class="hint"><b>Fuga</b> je mali razmak oko vrata i fioka, da se ne taru (obično 3 mm). <b>Vodilica</b>: koliko mesta zauzima šina fioke sa svake strane (kuglične obično 12,5 mm).</p>
+    </details>
    </div>
   </div>
   <div class="out" id="elout"></div>
@@ -488,6 +505,7 @@ function setFront(fr,silent){st.el.front=fr;document.querySelectorAll('[data-fro
 const SLIDES=[250,300,350,400,450,500,550,600];
 const hinges=h=>h<=900?2:h<=1600?3:h<=2000?4:5;
 let elRes=null;
+const DESC={'stranica':'leva i desna strana','dno':'ide između stranica','vrh':'ide između stranica','polica':'malo uža, da lako uđe','vrata':'prednja vrata','fioka čelo':'prednja strana fioke, vidi se spolja','fioka stranica':'bočne strane kutije fioke','fioka pred./zadnja':'prednja i zadnja strana kutije'};
 function calcEl(){saveAll();
  const e=st.el,W=e.W*10,H=e.H*10,D=e.D*10,t=e.t*10,q=Math.max(1,Math.round(e.q)),g=Math.max(0,e.gap);
  const parts=[],hdf=[],okov=[],warn=[];
@@ -517,15 +535,17 @@ function calcEl(){saveAll();
     if(bh>=fh-20)warn.push('Fioke su preniske.')}}
  }
  elRes={parts,hdf,okov,warn,W,H,D,t,g};
- $('e-hint').textContent=e.front==='drawers'?`Fioke na kuglične vodilice: kutija je uža od otvora za ${f(2*e.slide)} mm. Dužina vodilice se bira prema dubini.`:e.front==='doors'?'Vrata naleću preko stranica (preklopna). Fuga je razmak između vrata i oko njih.':'Otvoren element, bez vrata i fioka.';
+ $('e-hint').textContent=e.front==='drawers'?'Fioke se ređaju jedna iznad druge i dele visinu ormarića na jednake delove. Aplikacija sama bira dužinu vodilica prema dubini.':e.front==='doors'?'Vrata prekrivaju ceo prednji deo ormarića (preko stranica). Za dvoja vrata svaka su pola širine.':'Ormarić bez vrata, samo sa policama.';
  const out=$('elout');
  const pl=parts.filter(p=>p.q>0&&p.w>0&&p.h>0);
  out.innerHTML=`<div class="card">
   ${warn.map(w=>`<div class="warn" style="margin:0 0 12px">${esc(w)}</div>`).join('')}
   <div class="split"><div class="efig" id="efig"></div><div>
-   <h3 style="margin-bottom:6px">Delovi od ploče${q>1?` (za ${q} elementa)`:''}</h3>
-   <div class="scroll"><table class="listtbl"><thead><tr><th>Deo</th><th>Mera (mm)</th><th>Kom</th><th>Kant</th></tr></thead><tbody>
-   ${pl.map(p=>`<tr><td>${esc(p.n.replace(pre,''))}</td><td class="n">${f(p.w)} × ${f(p.h)}</td><td>${p.q}</td><td>${kantTxt(p.k)}</td></tr>`).join('')}</tbody></table></div>
+   <h2 style="margin-bottom:8px"><i class="num">3</i>Delovi za sečenje</h2>
+   <p class="summary">Od ploče treba iseći <b>${pl.reduce((s,p)=>s+p.q,0)} delova</b>${q>1?` (za ${q} ormarića)`:''}. Mere su u milimetrima, kao za formatizerku.</p>
+   <div class="scroll"><table class="listtbl ptbl"><thead><tr><th>Deo</th><th>Mera (mm)</th><th>Kom</th><th>Kant</th></tr></thead><tbody>
+   ${pl.map(p=>`<tr><td>${esc(p.n.replace(pre,''))}<small>${DESC[p.n.replace(pre,'')]||''}</small></td><td class="n">${f(p.w)} × ${f(p.h)}</td><td>${p.q}</td><td>${kantTxt(p.k)}</td></tr>`).join('')}</tbody></table></div>
+   <p class="hint" style="margin-top:-12px">Kant: <b>1D</b> = jedna duža ivica, <b>2D 2Š</b> = sve četiri ivice.</p>
    ${hdf.length?`<h3 class="sub" style="margin-top:0">Lesonit (HDF)</h3><ul class="other">${hdf.map(x=>`<li>${esc(x.n.replace(pre,''))}: ${f(x.w)} × ${f(x.h)} mm – ${x.q} kom</li>`).join('')}</ul>`:''}
    ${okov.length?`<h3 class="sub">Okov</h3><ul class="other">${okov.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    <div class="btns" style="margin-top:18px"><button class="main" id="e-add">Prebaci u krojnu listu</button>${e.front!=='drawers'&&e.ns>0?'<button id="e-shelf">Rupe za police</button>':''}</div>
