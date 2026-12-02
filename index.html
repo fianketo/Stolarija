@@ -98,7 +98,13 @@ table.res td.big{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--red)}
 .seg button[aria-checked=true]{background:var(--bar);color:var(--barink)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
 .bottomnav{display:none}
-.ios{display:none;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.ios{display:none;font-size:15px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.ios-top{display:flex;gap:12px;align-items:center}
+.ios-top img{width:44px;height:44px;border-radius:10px}
+.ios-top b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.ios-top span{color:var(--mute);font-size:14px}
+.ios-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#ios-how{margin:10px 0 0;font-size:14px;color:var(--mute)}
 @media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.out{order:-1}#police .out,#element .out{order:0}.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
  .tabs{display:none}
@@ -233,7 +239,11 @@ button:disabled{opacity:.4;cursor:default}
 </svg>
 
 <main class="wrap">
-<div class="ios" id="ios">Za instalaciju na iPhone-u: dodirni <b>Podeli</b> pa <b>Dodaj na početni ekran</b>.</div>
+<div class="ios" id="ios">
+ <div class="ios-top"><img src="icon.svg" alt=""><div><b>Instaliraj Stolar na telefon</b><span>Otvara se kao prava aplikacija i radi bez interneta.</span></div></div>
+ <div class="ios-act"><button class="main" id="install2" hidden>Instaliraj</button><button id="ios-close">Ne sada</button></div>
+ <p id="ios-how"></p>
+</div>
 
 <section id="element" hidden>
  <div class="intro" id="intro">
@@ -572,7 +582,7 @@ function calcCut(){saveAll();
   <div class="stat hot"><b>${nb}</b><span>${plur(nb,'ploča','ploče','ploča')} potrebno</span></div>
   <div class="stat"><b>${f(util)}%</b><span>iskorišćenost</span></div>
   <div class="stat"><b>${f(edge,1)} m</b><span>kant trake</span></div>
-  <div class="stat"><b>${total?din(total):'–'}</b><span>${total?'cena materijala':'upiši cene levo'}</span></div></div>
+  <div class="stat"><b>${total?din(total):'–'}</b><span>${total?'cena materijala':'upiši cene u kartici Cena'}</span></div></div>
   <div class="actions"><button class="main" id="share">Pošalji listu</button><button id="copy">Kopiraj tekst</button><button id="print">Štampaj / PDF</button></div>
   <div class="progress"><span id="prog-t"></span><span class="pbar"><i id="prog-b"></i></span><button id="done-reset">Poništi oznake</button></div>`;
  if(st.p.length&&st.p.every(p=>p.w<=150&&p.h<=150))h+=`<div class="warn">Mere delova su u milimetrima, a ove izgledaju kao centimetri (npr. 72 cm = 720 mm). Proveri.</div>`;
@@ -812,11 +822,19 @@ $('intro-close').onclick=()=>{$('intro').hidden=true;save('stol-intro-hidden',1)
 
 /* ---------- install (PWA) ---------- */
 let deferred=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false});
-$('install').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('install').hidden=true};
-addEventListener('appinstalled',()=>{$('install').hidden=true});
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone&&location.hostname.endsWith('github.io'))$('ios').style.display='block';
+const ua=navigator.userAgent,isIOS=/iphone|ipad|ipod/i.test(ua),inApp=/FBAN|FBAV|Instagram|Telegram|Viber|WhatsApp|; wv\)/i.test(ua),isSamsung=/SamsungBrowser/i.test(ua);
+const howTxt=isIOS?'U Safari-ju dodirni dugme <b>Podeli</b> (kvadrat sa strelicom) pa <b>Dodaj na početni ekran</b>.'
+ :inApp?'Ovaj prozor je otvoren unutar druge aplikacije i odavde ne može da se instalira. Dodirni <b>⋮</b> pa <b>Otvori u Chrome-u</b>, pa instaliraj tamo.'
+ :isSamsung?'Dodirni <b>☰</b> dole desno, pa <b>Dodaj stranicu na</b> i <b>Početni ekran</b>.'
+ :'Dodirni <b>⋮</b> gore desno pa <b>Instaliraj aplikaciju</b> (ili <b>Dodaj na početni ekran</b>).';
+const showBanner=()=>{if(standalone||load('stol-inst-hidden'))return;$('ios').style.display='block';$('ios-how').innerHTML=howTxt};
+if(location.hostname.endsWith('github.io'))showBanner();
+$('ios-close').onclick=()=>{$('ios').style.display='none';save('stol-inst-hidden',1)};
+const doInstall=async()=>{if(!deferred){$('ios-how').innerHTML=howTxt;return}deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('install').hidden=true;$('install2').hidden=true};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false;$('install2').hidden=false;if(!standalone&&!load('stol-inst-hidden')){$('ios').style.display='block';$('ios-how').innerHTML='Ili: '+howTxt}});
+$('install').onclick=doInstall;$('install2').onclick=doInstall;
+addEventListener('appinstalled',()=>{$('install').hidden=true;$('ios').style.display='none';toast('Stolar je instaliran na početni ekran')});
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
 }
 </script>
